@@ -1,0 +1,555 @@
+======================================================================
+TERRAFORM FORMAT, VALIDATE & PLAN EVIDENCE (SANITIZED)
+Timestamp (UTC): 2026-12-11T00:31:44Z
+======================================================================
+
+$ terraform fmt -check -recursive
+Formatting OK
+
+$ terraform validate
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+
+$ terraform plan -var='project_id=<YOUR_GCP_PROJECT_ID>'
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # google_artifact_registry_repository.docker_repo will be created
+  + resource "google_artifact_registry_repository" "docker_repo" {
+      + create_time      = (known after apply)
+      + description      = "Container images for the Enterprise AI Gateway & Guardrails service."
+      + effective_labels = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + format           = "DOCKER"
+      + id               = (known after apply)
+      + labels           = {
+          + "domain"      = "ai-governance-finops"
+          + "environment" = "dev"
+          + "managed_by"  = "terraform"
+          + "project"     = "gcp-ai-gateway-guardrails"
+        }
+      + location         = "us-central1"
+      + mode             = "STANDARD_REPOSITORY"
+      + name             = (known after apply)
+      + project          = "<YOUR_GCP_PROJECT_ID>"
+      + repository_id    = "ai-gateway"
+      + terraform_labels = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + update_time      = (known after apply)
+
+      + cleanup_policies {
+          + action = "KEEP"
+          + id     = "keep-recent-versions"
+
+          + most_recent_versions {
+              + keep_count            = 3
+              + package_name_prefixes = []
+            }
+        }
+
+      + vulnerability_scanning_config (known after apply)
+    }
+
+  # google_bigquery_dataset.ai_finops will be created
+  + resource "google_bigquery_dataset" "ai_finops" {
+      + creation_time              = (known after apply)
+      + dataset_id                 = "ai_finops"
+      + default_collation          = (known after apply)
+      + delete_contents_on_destroy = true
+      + description                = "Partitioned gateway usage ledger and department-level FinOps/security views."
+      + effective_labels           = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + etag                       = (known after apply)
+      + friendly_name              = "AI Gateway FinOps & Security Audit"
+      + id                         = (known after apply)
+      + is_case_insensitive        = (known after apply)
+      + labels                     = {
+          + "domain"      = "ai-governance-finops"
+          + "environment" = "dev"
+          + "managed_by"  = "terraform"
+          + "project"     = "gcp-ai-gateway-guardrails"
+        }
+      + last_modified_time         = (known after apply)
+      + location                   = "US"
+      + max_time_travel_hours      = (known after apply)
+      + project                    = "<YOUR_GCP_PROJECT_ID>"
+      + self_link                  = (known after apply)
+      + storage_billing_model      = (known after apply)
+      + terraform_labels           = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+
+      + access (known after apply)
+    }
+
+  # google_bigquery_dataset_iam_member.runner_bq_editor will be created
+  + resource "google_bigquery_dataset_iam_member" "runner_bq_editor" {
+      + dataset_id = "ai_finops"
+      + etag       = (known after apply)
+      + id         = (known after apply)
+      + member     = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project    = (known after apply)
+      + role       = "roles/bigquery.dataEditor"
+    }
+
+  # google_bigquery_table.gateway_usage_logs will be created
+  + resource "google_bigquery_table" "gateway_usage_logs" {
+      + clustering                   = [
+          + "department_id",
+          + "status",
+        ]
+      + creation_time                = (known after apply)
+      + dataset_id                   = "ai_finops"
+      + deletion_protection          = false
+      + description                  = "Audit and FinOps ledger for every AI Gateway request (zero raw PII stored)."
+      + effective_labels             = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + etag                         = (known after apply)
+      + expiration_time              = (known after apply)
+      + generated_schema_columns     = (known after apply)
+      + id                           = (known after apply)
+      + ignore_auto_generated_schema = false
+      + labels                       = {
+          + "domain"      = "ai-governance-finops"
+          + "environment" = "dev"
+          + "managed_by"  = "terraform"
+          + "project"     = "gcp-ai-gateway-guardrails"
+        }
+      + last_modified_time           = (known after apply)
+      + location                     = (known after apply)
+      + max_staleness                = (known after apply)
+      + num_bytes                    = (known after apply)
+      + num_long_term_bytes          = (known after apply)
+      + num_rows                     = (known after apply)
+      + project                      = "<YOUR_GCP_PROJECT_ID>"
+      + schema                       = jsonencode(
+            [
+              + {
+                  + description = "Unique UUID generated for each gateway request."
+                  + mode        = "REQUIRED"
+                  + name        = "request_id"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "UTC timestamp when the request was audited (partition column)."
+                  + mode        = "REQUIRED"
+                  + name        = "request_timestamp"
+                  + type        = "TIMESTAMP"
+                },
+              + {
+                  + description = "Tenant/department identifier extracted from X-Department-ID header."
+                  + mode        = "REQUIRED"
+                  + name        = "department_id"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Gateway decision: ALLOWED, REDACTED, BLOCKED, or RATE_LIMITED."
+                  + mode        = "REQUIRED"
+                  + name        = "status"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Total number of sensitive PII entities redacted before LLM routing."
+                  + mode        = "REQUIRED"
+                  + name        = "pii_redacted_count"
+                  + type        = "INT64"
+                },
+              + {
+                  + description = "JSON map of redacted entity types and counts (no raw PII values)."
+                  + mode        = "NULLABLE"
+                  + name        = "pii_entity_types"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Redaction engine used: cloud_dlp, cloud_dlp+regex_defense, regex_fallback, or none."
+                  + mode        = "NULLABLE"
+                  + name        = "redaction_method"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Security or rate-limit rule identifier when a request is denied."
+                  + mode        = "NULLABLE"
+                  + name        = "block_reason"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Target Vertex AI Gemini model name."
+                  + mode        = "NULLABLE"
+                  + name        = "model_name"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Execution path: vertex_ai, deterministic_fallback, or none."
+                  + mode        = "NULLABLE"
+                  + name        = "llm_route"
+                  + type        = "STRING"
+                },
+              + {
+                  + description = "Input token count (provider usage metadata or deterministic estimate)."
+                  + mode        = "REQUIRED"
+                  + name        = "input_tokens"
+                  + type        = "INT64"
+                },
+              + {
+                  + description = "Output token count (0 for blocked or rate-limited requests)."
+                  + mode        = "REQUIRED"
+                  + name        = "output_tokens"
+                  + type        = "INT64"
+                },
+              + {
+                  + description = "Total estimated tokens (input_tokens + output_tokens)."
+                  + mode        = "REQUIRED"
+                  + name        = "estimated_tokens"
+                  + type        = "INT64"
+                },
+              + {
+                  + description = "Estimated LLM spend in USD based on model token pricing."
+                  + mode        = "REQUIRED"
+                  + name        = "estimated_cost_usd"
+                  + type        = "FLOAT64"
+                },
+              + {
+                  + description = "End-to-end gateway processing latency in milliseconds."
+                  + mode        = "REQUIRED"
+                  + name        = "latency_ms"
+                  + type        = "FLOAT64"
+                },
+            ]
+        )
+      + self_link                    = (known after apply)
+      + table_id                     = "gateway_usage_logs"
+      + terraform_labels             = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + type                         = (known after apply)
+
+      + time_partitioning {
+          + expiration_ms = (known after apply)
+          + field         = "request_timestamp"
+          + type          = "DAY"
+        }
+    }
+
+  # google_bigquery_table.v_department_finops_summary will be created
+  + resource "google_bigquery_table" "v_department_finops_summary" {
+      + creation_time                = (known after apply)
+      + dataset_id                   = "ai_finops"
+      + deletion_protection          = false
+      + description                  = "Department-level FinOps spend, token volume, PII redactions, and security blocks."
+      + effective_labels             = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + etag                         = (known after apply)
+      + expiration_time              = (known after apply)
+      + generated_schema_columns     = (known after apply)
+      + id                           = (known after apply)
+      + ignore_auto_generated_schema = false
+      + labels                       = {
+          + "domain"      = "ai-governance-finops"
+          + "environment" = "dev"
+          + "managed_by"  = "terraform"
+          + "project"     = "gcp-ai-gateway-guardrails"
+        }
+      + last_modified_time           = (known after apply)
+      + location                     = (known after apply)
+      + max_staleness                = (known after apply)
+      + num_bytes                    = (known after apply)
+      + num_long_term_bytes          = (known after apply)
+      + num_rows                     = (known after apply)
+      + project                      = "<YOUR_GCP_PROJECT_ID>"
+      + schema                       = (known after apply)
+      + self_link                    = (known after apply)
+      + table_id                     = "v_department_finops_summary"
+      + terraform_labels             = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + type                         = (known after apply)
+
+      + view {
+          + query          = <<-EOT
+                SELECT
+                  department_id,
+                  COUNT(*) AS total_requests,
+                  COUNTIF(status = 'ALLOWED') AS allowed_requests,
+                  COUNTIF(status = 'REDACTED') AS redacted_requests,
+                  COUNTIF(status = 'BLOCKED') AS blocked_requests,
+                  COUNTIF(status = 'RATE_LIMITED') AS rate_limited_requests,
+                  COUNTIF(status IN ('BLOCKED', 'RATE_LIMITED')) AS total_security_blocks,
+                  SUM(pii_redacted_count) AS total_pii_entities_redacted,
+                  SUM(input_tokens) AS total_input_tokens,
+                  SUM(output_tokens) AS total_output_tokens,
+                  SUM(estimated_tokens) AS total_estimated_tokens,
+                  ROUND(SUM(estimated_cost_usd), 6) AS total_estimated_cost_usd,
+                  ROUND(AVG(latency_ms), 2) AS avg_latency_ms,
+                  MAX(request_timestamp) AS last_request_at
+                FROM `<YOUR_GCP_PROJECT_ID>.ai_finops.gateway_usage_logs`
+                GROUP BY department_id
+                ORDER BY total_estimated_cost_usd DESC, total_requests DESC
+            EOT
+          + use_legacy_sql = false
+        }
+    }
+
+  # google_cloud_run_v2_service.ai_gateway will be created
+  + resource "google_cloud_run_v2_service" "ai_gateway" {
+      + conditions              = (known after apply)
+      + create_time             = (known after apply)
+      + creator                 = (known after apply)
+      + delete_time             = (known after apply)
+      + deletion_protection     = false
+      + effective_annotations   = (known after apply)
+      + effective_labels        = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + etag                    = (known after apply)
+      + expire_time             = (known after apply)
+      + generation              = (known after apply)
+      + id                      = (known after apply)
+      + ingress                 = "INGRESS_TRAFFIC_ALL"
+      + labels                  = {
+          + "domain"      = "ai-governance-finops"
+          + "environment" = "dev"
+          + "managed_by"  = "terraform"
+          + "project"     = "gcp-ai-gateway-guardrails"
+        }
+      + last_modifier           = (known after apply)
+      + latest_created_revision = (known after apply)
+      + latest_ready_revision   = (known after apply)
+      + launch_stage            = (known after apply)
+      + location                = "us-central1"
+      + name                    = "ai-gateway-service"
+      + observed_generation     = (known after apply)
+      + project                 = "<YOUR_GCP_PROJECT_ID>"
+      + reconciling             = (known after apply)
+      + terminal_condition      = (known after apply)
+      + terraform_labels        = {
+          + "domain"                     = "ai-governance-finops"
+          + "environment"                = "dev"
+          + "goog-terraform-provisioned" = "true"
+          + "managed_by"                 = "terraform"
+          + "project"                    = "gcp-ai-gateway-guardrails"
+        }
+      + traffic_statuses        = (known after apply)
+      + uid                     = (known after apply)
+      + update_time             = (known after apply)
+      + uri                     = (known after apply)
+      + urls                    = (known after apply)
+
+      + template {
+          + max_instance_request_concurrency = (known after apply)
+          + service_account                  = "ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+          + timeout                          = (known after apply)
+
+          + containers {
+              + build_info = (known after apply)
+              + image      = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/ai-gateway/ai-gateway-service:latest"
+
+              + env {
+                  + name  = "BIGQUERY_DATASET"
+                  + value = "ai_finops"
+                }
+              + env {
+                  + name  = "BIGQUERY_ENABLED"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "BIGQUERY_TABLE"
+                  + value = "gateway_usage_logs"
+                }
+              + env {
+                  + name  = "DLP_ENABLED"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "GCP_PROJECT_ID"
+                  + value = "<YOUR_GCP_PROJECT_ID>"
+                }
+              + env {
+                  + name  = "GCP_REGION"
+                  + value = "us-central1"
+                }
+              + env {
+                  + name  = "RATE_LIMIT_MAX_REQUESTS"
+                  + value = "5"
+                }
+              + env {
+                  + name  = "RATE_LIMIT_WINDOW_SECONDS"
+                  + value = "60"
+                }
+              + env {
+                  + name  = "VERTEX_AI_ENABLED"
+                  + value = "true"
+                }
+              + env {
+                  + name  = "VERTEX_AI_MODEL"
+                  + value = "gemini-2.0-flash"
+                }
+
+              + ports {
+                  + container_port = 8080
+                  + name           = (known after apply)
+                }
+
+              + resources {
+                  + cpu_idle = true
+                  + limits   = {
+                      + "cpu"    = "1"
+                      + "memory" = "512Mi"
+                    }
+                }
+
+              + startup_probe {
+                  + failure_threshold     = 3
+                  + initial_delay_seconds = 2
+                  + period_seconds        = 10
+                  + timeout_seconds       = 5
+
+                  + http_get {
+                      + path = "/healthz"
+                      + port = (known after apply)
+                    }
+                }
+            }
+
+          + scaling {
+              + max_instance_count = 2
+              + min_instance_count = 0
+            }
+        }
+
+      + traffic (known after apply)
+    }
+
+  # google_cloud_run_v2_service_iam_member.client_invoker will be created
+  + resource "google_cloud_run_v2_service_iam_member" "client_invoker" {
+      + etag     = (known after apply)
+      + id       = (known after apply)
+      + location = "us-central1"
+      + member   = "serviceAccount:ai-gateway-client@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + name     = "ai-gateway-service"
+      + project  = (known after apply)
+      + role     = "roles/run.invoker"
+    }
+
+  # google_project_iam_member.runner_bq_job_user will be created
+  + resource "google_project_iam_member" "runner_bq_job_user" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
+      + role    = "roles/bigquery.jobUser"
+    }
+
+  # google_project_iam_member.runner_dlp_user will be created
+  + resource "google_project_iam_member" "runner_dlp_user" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
+      + role    = "roles/dlp.user"
+    }
+
+  # google_project_iam_member.runner_log_writer will be created
+  + resource "google_project_iam_member" "runner_log_writer" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
+      + role    = "roles/logging.logWriter"
+    }
+
+  # google_project_iam_member.runner_vertex_user will be created
+  + resource "google_project_iam_member" "runner_vertex_user" {
+      + etag    = (known after apply)
+      + id      = (known after apply)
+      + member  = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + project = "<YOUR_GCP_PROJECT_ID>"
+      + role    = "roles/aiplatform.user"
+    }
+
+  # google_service_account.gateway_client will be created
+  + resource "google_service_account" "gateway_client" {
+      + account_id   = "ai-gateway-client"
+      + description  = "Dedicated client identity permitted to invoke the private Cloud Run AI Gateway."
+      + disabled     = false
+      + display_name = "AI Gateway Authorized Client Invoker"
+      + email        = "ai-gateway-client@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + id           = (known after apply)
+      + member       = "serviceAccount:ai-gateway-client@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + name         = (known after apply)
+      + project      = "<YOUR_GCP_PROJECT_ID>"
+      + unique_id    = (known after apply)
+    }
+
+  # google_service_account.gateway_runner will be created
+  + resource "google_service_account" "gateway_runner" {
+      + account_id   = "ai-gateway-runner"
+      + description  = "Least-privilege runtime identity for ai-gateway-service (DLP, Vertex AI, BigQuery ai_finops)."
+      + disabled     = false
+      + display_name = "AI Gateway Cloud Run Runtime Service Account"
+      + email        = "ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + id           = (known after apply)
+      + member       = "serviceAccount:ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+      + name         = (known after apply)
+      + project      = "<YOUR_GCP_PROJECT_ID>"
+      + unique_id    = (known after apply)
+    }
+
+Plan: 13 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + artifact_registry_repo         = "us-central1-docker.pkg.dev/<YOUR_GCP_PROJECT_ID>/ai-gateway"
+  + bigquery_finops_view           = "<YOUR_GCP_PROJECT_ID>.ai_finops.v_department_finops_summary"
+  + bigquery_ledger_table          = "<YOUR_GCP_PROJECT_ID>.ai_finops.gateway_usage_logs"
+  + cloud_run_service_url          = (known after apply)
+  + gateway_client_service_account = "ai-gateway-client@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+  + gateway_runner_service_account = "ai-gateway-runner@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.

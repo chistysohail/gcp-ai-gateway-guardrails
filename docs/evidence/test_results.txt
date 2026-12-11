@@ -1,0 +1,27 @@
+======================================================================
+RUFF LINT, FORMAT CHECK & PYTEST UNIT TEST RESULTS
+Timestamp (UTC): 2026-12-11T00:31:28Z
+======================================================================
+
+$ ruff check src tests
+All checks passed!
+
+$ ruff format --check src tests
+16 files already formatted
+
+$ pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0
+rootdir: /home/db/projects/gcp-ai-gateway-guardrails
+configfile: pyproject.toml
+testpaths: tests
+plugins: langsmith-0.16.9, anyio-4.16.0
+collected 29 items
+
+tests/test_api.py ......                                                 [ 20%]
+tests/test_finops.py .....                                               [ 37%]
+tests/test_pii_guardrail.py .....                                        [ 55%]
+tests/test_prompt_injection.py ..........                                [ 89%]
+tests/test_rate_limiter.py ...                                           [100%]
+
+============================== 29 passed in 0.86s ==============================
