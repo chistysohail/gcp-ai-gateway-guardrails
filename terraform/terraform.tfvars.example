@@ -1,0 +1,13 @@
+project_id                = "<YOUR_GCP_PROJECT_ID>"
+region                    = "us-central1"
+bigquery_location         = "US"
+environment               = "dev"
+max_instance_count        = 2
+vertex_ai_model           = "gemini-2.0-flash"
+vertex_ai_enabled         = true
+dlp_enabled               = true
+rate_limit_max_requests   = 5
+rate_limit_window_seconds = 60
+additional_invoker_members = [
+  # "serviceAccount:<YOUR_CALLER_SA>@<YOUR_GCP_PROJECT_ID>.iam.gserviceaccount.com"
+]
