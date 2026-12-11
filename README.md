@@ -227,4 +227,5 @@ terraform destroy -auto-approve -var="project_id=${PROJECT_ID}"
 - **Unit Test & Lint Evidence**: [docs/evidence/test_results.txt](docs/evidence/test_results.txt) (29/29 passed, Ruff clean)
 - **Terraform Validation & Plan**: [docs/evidence/terraform_plan.txt](docs/evidence/terraform_plan.txt)
 - **Live GCP E2E Verification**: [docs/evidence/live_gateway_evidence.txt](docs/evidence/live_gateway_evidence.txt) (403, PII redaction, 400 injection block, 429 burst throttle, zero-PII Cloud Logging check, BigQuery ledger & view output)
+- **Teardown & Cleanup Verification**: [docs/evidence/teardown.log](docs/evidence/teardown.log) (`terraform destroy` — 14 resources destroyed, 0 remaining)
 - **System Design & Interview Notes**: [docs/INTERVIEW_NOTES.md](docs/INTERVIEW_NOTES.md)
