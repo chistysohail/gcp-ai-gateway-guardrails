@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Terraform
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform/terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Credentials & secrets
+*.json
+!docs/**/*.json
+.env
+.env.*
+!.env.example
+service-account*.json
+credentials*.json
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
